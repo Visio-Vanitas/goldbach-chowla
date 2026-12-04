@@ -31,7 +31,7 @@ The manuscript (`paper/main.tex`, Section 1) establishes a two-tier dichotomy fo
 
 ### Theorem A (Unconditional bounds at bounded radical, including powers of two)
 
-Let $R_0 \ge 2$ and $0 < \varepsilon < 1$ be fixed. Then unconditionally, for every even integer $H \ge 4$ satisfying $\operatorname{rad}(H) := \prod_{p \mid H} p \le R_0$ (in particular, for every power of two $H = 2^k$),
+Let $R_0 \ge 2$ and $0 < \varepsilon < 1$ be fixed. Then unconditionally, for every even integer $H \ge 4$ satisfying $\mathrm{rad}(H) := \prod_{p \mid H} p \le R_0$ (in particular, for every power of two $H = 2^k$),
 
 $$
 C_\mu(H) \ll_{R_0, \varepsilon} \frac{H}{(\log H)^{1 - \varepsilon}}, \qquad C_\lambda(H) \ll_{R_0, \varepsilon} \frac{H}{(\log H)^{1 - \varepsilon}}.
@@ -41,7 +41,7 @@ In particular, $C_\mu(2^k) \ll_\varepsilon 2^k / k^{1-\varepsilon}$ and $C_\lamb
 
 ### Theorem B (All even integers under Quasi-RH, uniform over primorials)
 
-Assume the Quasi-Riemann Hypothesis for Dirichlet $L$-functions: there exists $\theta_0 \in (0, 1/2]$ such that $L(s, \chi) \neq 0$ for all $\operatorname{Re}(s) > 1 - \theta_0$ and all Dirichlet characters $\chi$. Then for every fixed $0 < \varepsilon < 1$ and every sufficiently large even integer $H$ (uniformly over primorials),
+Assume the Quasi-Riemann Hypothesis for Dirichlet $L$-functions: there exists $\theta_0 \in (0, 1/2]$ such that $L(s, \chi) \neq 0$ for all $\mathrm{Re}(s) > 1 - \theta_0$ and all Dirichlet characters $\chi$. Then for every fixed $0 < \varepsilon < 1$ and every sufficiently large even integer $H$ (uniformly over primorials),
 
 $$
 C_\mu(H) \ll_{\theta_0, \varepsilon} \frac{H}{(\log H)^{1 - \varepsilon}}, \qquad C_\lambda(H) \ll_{\theta_0, \varepsilon} \frac{H}{(\log H)^{1 - \varepsilon}}.
@@ -55,7 +55,7 @@ $$
 \sum_{p < H} \mu(H - p) \ll_\varepsilon \frac{\pi(H)}{(\log H)^{1/2 - \varepsilon}}, \qquad \sum_{p < H} \lambda(H - p) \ll_\varepsilon \frac{\pi(H)}{(\log H)^{1/2 - \varepsilon}},
 $$
 
-unconditionally for all even $H$ with $\operatorname{rad}(H) \le R_0$ (in particular $H = 2^k$), and for all sufficiently large even $H$ under Quasi-RH.
+unconditionally for all even $H$ with $\mathrm{rad}(H) \le R_0$ (in particular $H = 2^k$), and for all sufficiently large even $H$ under Quasi-RH.
 
 ### Theorem D (Two-part Landau–Siegel and character-lock obstruction)
 
@@ -75,7 +75,7 @@ Replacing the fixed shift $n + 1$ by the growing reflection $H - n$ causes the d
 
 1. **$H$-adic sublattice decomposition $\Lambda_\alpha$ and reduced basis $\widetilde{G}_H$ ($\det \widetilde{G}_H = -H$).** Decomposing the determinant operator block-diagonally across the $H$ lattices $\Lambda_\alpha = \{(\mathsf{x}, \mathsf{y}) \in \mathbb{Z}^2 : \mathsf{y} \equiv \alpha\mathsf{x} \pmod H\}$ of index $H$ removes the factor $H$ from $\det(\mathsf{v}, \mathsf{v}') = -H\det(\mathsf{w}, \mathsf{w}')$, yields an $R$-independent deterministic block-interpolation bound $\max_\alpha \lvert\Lambda_\alpha^{\ast} \cap B\rvert \ll DY$, preserves the transported completion parameter $\widetilde{r}$ and the Section 11 linked-step window, and extends primitive-vector equidistribution to determinant $-H$ via an exact $e \mid H$ Möbius inversion whose main term satisfies $\sum_{e \mid H} \frac{\mu(e)}{e} \sum_{g_0 \mid H/e} \frac{1}{g_0} = 1$.
 2. **Fiber-locked major/minor arc split and character-aspect Gram duality.** Retaining $\mathbf{1}_{H \mid t}$ inside both major- and minor-arc kernels leaves the minor-arc kernel verbatim identical to the fixed-shift kernel while reducing the major arcs via Parseval modulo $H$, Cauchy–Schwarz modulo $qH$, character expansion modulo $q$, and exact orthogonal splitting by $g = \gcd(n, qH)$ to character-aspect large-value and Hermitian Gram-matrix bounds modulo $Q_g = qH/g$.
-3. **Unconditional bounded-radical closure ($H = 2^k$).** Combining Iwaniec's (1974) radical-dependent zero-free region and Postnikov–Gallagher–Iwaniec short character-sum bounds with Siegel's theorem and the algebraic fact that every real Dirichlet character modulo $2^k$ has conductor dividing $8$ eliminates the Landau–Siegel barrier completely whenever $\operatorname{rad}(H) \le R_0$.
+3. **Unconditional bounded-radical closure ($H = 2^k$).** Combining Iwaniec's (1974) radical-dependent zero-free region and Postnikov–Gallagher–Iwaniec short character-sum bounds with Siegel's theorem and the algebraic fact that every real Dirichlet character modulo $2^k$ has conductor dividing $8$ eliminates the Landau–Siegel barrier completely whenever $\mathrm{rad}(H) \le R_0$.
 
 ---
 
@@ -136,7 +136,7 @@ The table below lists every external result invoked in `paper/main.tex`, its pub
 | --- | --- | --- | --- | --- |
 | Fundamental lemma of sieve theory | Friedlander–Iwaniec (2010), *Opera de Cribro*, Theorem 6.9 | Peer-reviewed monograph | Reflected exceptional pairs (Sec. 3) and prime-exceptional bound (Sec. 7) | Verbatim (applied to $H$-coprime intervals $\mathcal{P}_j^{(H)}$) |
 | Weighted Bombieri–Vinogradov for $\mu$ | Murty–Vatwani (2018), Proposition 3 | Peer-reviewed journal | Unconditional Type I cancellation for $\mu$, $\lambda$, and $\Lambda$ (Sec. 3, Sec. 7) | Verbatim (uniform over all residue classes $a \pmod m$) |
-| Postnikov–Gallagher–Iwaniec short character sums | Gallagher (1972); Iwaniec (1974); Iwaniec–Kowalski (2004), Theorem 12.16 | Peer-reviewed | Short smooth-modulus character sums in bounded-radical closure (Sec. 5) | Verbatim (applied to $q_{\mathrm{sm}}^{\ast}$ with $\operatorname{rad}(q_{\mathrm{sm}}^{\ast}) \le R_0$) |
+| Postnikov–Gallagher–Iwaniec short character sums | Gallagher (1972); Iwaniec (1974); Iwaniec–Kowalski (2004), Theorem 12.16 | Peer-reviewed | Short smooth-modulus character sums in bounded-radical closure (Sec. 5) | Verbatim (applied to $q_{\mathrm{sm}}^{\ast}$ with $\mathrm{rad}(q_{\mathrm{sm}}^{\ast}) \le R_0$) |
 | Radical-dependent zero-free region for $L(s,\chi)$ | Iwaniec (1974), Theorem 2 | Peer-reviewed journal | Non-real characters in unconditional bounded-radical closure (Sec. 5) | Verbatim (combined with smooth-Mellin polynomial height $\lvert v \rvert \le \mathcal{L}^{A+20}$) |
 | Siegel's theorem & logarithmic derivative near a real zero | Montgomery–Vaughan (2007), Theorems 11.4 & 11.14 | Peer-reviewed monograph | Real characters of conductor $\mid 8q_{\mathrm{odd}}$ (Sec. 5) and Siegel-zero lower bound (Sec. 8) | Verbatim |
 | Hadamard three-circles / Littlewood $1/L$ bound under (Quasi-)RH | Montgomery–Vaughan (2007), Theorem 13.18 | Peer-reviewed monograph | Pointwise $\lvert 1/L(\sigma+it, \chi^{\ast}) \rvert \ll (Q(\lvert t \rvert + 2))^\eta$ on $\sigma = 1 - \theta_0/2$ (Sec. 5) | Verbatim (paired with explicit primorial Euler-factor bound) |
