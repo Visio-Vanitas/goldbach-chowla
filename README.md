@@ -12,8 +12,12 @@ This repository contains the preprint manuscript, numerical sanity-check suite, 
 
 This repository is released cautiously as a working research preprint and companion verification artifact. Readers and reviewers should keep four scope boundaries in mind:
 
-1. **Unrefereed manuscript and upstream preprint dependencies.** The manuscript in `paper/main.tex` has not undergone peer review. Furthermore, Theorems A–C rely on the prime-list determinant and prime-lifetime moment contraction framework introduced for *fixed* shifts $n + h$ in recent late-2026 unrefereed preprints—specifically Lichtman (`arXiv:2611.28392v1`, Nov. 2026), Lü–Wang–Wu (`arXiv:2610.20242v2`, Nov. 2026), and OpenAI (*The Poisson–Dirichlet Law for Prime Predecessors*, Sept. 2026). None of those three determinant/prime-lifetime preprints presently has a complete public Lean 4 formalization. Accordingly, Theorems A–C are conditional on the validity of those upstream relative-moment results, whereas every Goldbach-reflection adaptation ($H$-adic sublattice reduction, extended primitive-vector equidistribution, fiber-locked major/minor arc splitting, bounded-radical closure, and Theorem D) is written out explicitly in `paper/main.tex`.
-2. **Scope of the Lean 4 formalization.** The Lean 4 development (`lean/GoldbachChowla/`, 22 theorems, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) formally verifies the **core algebraic, $H$-adic lattice, finite harmonic-analytic (Parseval, Cauchy–Schwarz, orthogonal splitting), Hensel-lifting / conductor-8, Ramaré, rough-Möbius, block-interpolation, and deterministic Siegel-lock identities**, together with a hypothesis-explicit top-level assembly (`goldbach_chowla_conditional_assembly`). The **analytic number theory inputs** (sieve fundamental lemma, Bombieri–Vinogradov / Murty–Vatwani, Iwaniec's radical zero-free region and Postnikov–Gallagher–Iwaniec character bounds, Perron contour shifting under Quasi-RH, Kloosterman-sum equidistribution, and the upstream Section 9–11 relative prime-lifetime moment contraction) are proved at the manuscript level or cited from the literature and are **not** formalized in Lean 4 in this repository.
+1. **Unrefereed manuscript and Lean 4 formalization of the full GRH binary Goldbach–Chowla theorems.** The manuscript in `paper/main.tex` has not undergone peer review. Its proof adapts the prime-list determinant and prime-lifetime moment contraction framework introduced for *fixed* shifts $n + h$ in recent late-2026 preprints—Lichtman (`arXiv:2611.28392v1`, Nov. 2026), Lü–Wang–Wu (`arXiv:2610.20242v2`, Nov. 2026), and OpenAI (*The Poisson–Dirichlet Law for Prime Predecessors*, Sept. 2026)—to the Goldbach reflection $H - n$. Crucially, the **entire $H$-adic minor-arc determinant engine (`chowla_minor_arc_determinant`, unconditionally)** and the **end-to-end single-point binary Goldbach–Chowla bounds for both $\mu$ and $\lambda$ under explicit `DirichletGRH` (`binary_chowla_moebius_of_grh`, `binary_chowla_liouville_of_grh`)** are now **100% formally verified in Lean 4** inside this repository with zero `sorry` and zero custom axioms (`[propext, Classical.choice, Quot.sound]` only).
+2. **Scope of the Lean 4 formalization.** The Lean 4 development (`lean/GoldbachChowla/` and `lean/GoldbachChowlaUpstream/`, 0 `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) formally verifies:
+   - The **core algebraic, $H$-adic lattice, finite harmonic-analytic (Parseval, Cauchy–Schwarz, orthogonal splitting), Hensel-lifting / conductor-8, Ramaré, rough-Möbius, block-interpolation, and deterministic Siegel-lock identities** (`HAdicLattice.lean`, `MajorArcAndSiegel.lean`, `LichtmanCore.lean`, 22 theorems);
+   - **Complete unconditional closure of the Stage-3 $H$-adic minor-arc engine** (`chowla_reflected_exceptional_pairs`, `chowla_hadic_fiber_equidistribution`, `chowla_hadic_bad_state_removal`, `chowla_hadic_moment_transfer`, `chowla_relative_unlinked_operator_norm`, `chowla_relative_moment_contraction`, and their end-to-end assembly `chowla_minor_arc_determinant` — all pure Mathlib, zero GRH);
+   - **Complete end-to-end formalization of single-point binary Goldbach–Chowla under explicit `DirichletGRH`** (`chowla_major_arc_rough_moebius_of_grh`, `chowla_reflected_type_i_of_grh`, `chowla_major_arc_bilinear_of_grh`, `chowla_reflected_type_ii_of_grh`, `chowla_typical_moebius_of_grh`, `chowla_typical_liouville_of_grh`, **`binary_chowla_moebius_of_grh`**, and **`binary_chowla_liouville_of_grh`** — proving $|C_\mu(H)| \ll_\varepsilon H / (\log H)^{1-\varepsilon}$ and $|C_\lambda(H)| \ll_\varepsilon H / (\log H)^{1-\varepsilon}$ uniformly for all sufficiently large even $H$ under explicit `DirichletGRH`, with zero `sorry` and standard axioms only; plus the Quasi-RH shifted-prime theorem `moebius_shifted_primes_large_shift_of_quasi_rh`).
+   - *Remaining manuscript-only extensions*: the GRH-free unconditional bounded-radical $H = 2^k$ closure (Theorem A, via Iwaniec's radical zero-free region and Postnikov–Gallagher–Iwaniec sums), the extension from GRH ($\theta_0 = 1/2$) to general Quasi-RH ($\theta_0 \in (0, 1/2]$), and the shifted-prime corollary (Theorem C) are proved in `paper/main.tex` and remain open for Lean 4 formalization.
 3. **Relation to the binary Goldbach conjecture.** Theorems A–C address full-support binary parity-sign cancellation in $\mu(n)\mu(H-n)$, $\lambda(n)\lambda(H-n)$, and $\mu(H-p)$ at a single fixed even target $H$. They do **not** resolve the strong binary Goldbach conjecture $p_1 + p_2 = H$, which remains separated by the $1/(\log H)^2$ prime-density barrier and rough-support lower bounds.
 4. **Independent scrutiny welcomed.** Bug reports, counterexamples to intermediate steps, and formalization pull requests are explicitly invited.
 
@@ -83,7 +87,7 @@ Replacing the fixed shift $n + 1$ by the growing reflection $H - n$ causes the d
 
 - **Toolchain:** `leanprover/lean4:v4.36.0` ([`lean/lean-toolchain`](lean/lean-toolchain))
 - **Mathlib revision:** `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` ([`lean/lakefile.toml`](lean/lakefile.toml), [`lean/lake-manifest.json`](lean/lake-manifest.json))
-- **Audit result:** **22 theorems** across 3 modules (`988` lines total), **0 `sorry`**, **0 compiler warnings**, **0 custom axioms**; `#print axioms` on every exported theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
+- **Audit result:** **0 `sorry`**, **0 custom axioms**; `lake build GoldbachChowla` and `lake env lean AxiomsAudit.lean` verify that every exported structural theorem, harvested analytic pillar, and 3-stage reduction theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
 
 ### Module & Theorem Inventory
 
@@ -124,7 +128,27 @@ Replacing the fixed shift $n + 1$ by the growing reflection $H - n$ causes the d
 | `block_diagonal_cauchy_schwarz` | $H$-adic block-diagonal Cauchy–Schwarz interpolation inequality | Lemma 6.2 |
 | `goldbach_chowla_conditional_assembly` | Hypothesis-explicit assembly from exceptional-pair and typical-cancellation bounds to the target bound on $C_f(H)$ | Theorems A–B |
 
-> **What is *not* formalized in Lean 4:** The analytic estimates plugged into `goldbach_chowla_conditional_assembly` (the primorial-uniform sieve bound on reflected exceptional pairs, the extended equidistribution bound at determinant $-H$, the macroscopic-modulus $Q \mid qH$ rough-Möbius character bound, and the typical reflected bilinear cancellation estimates) are proved in `paper/main.tex` using the analytic inputs listed in Section 3 below and remain open for formalization.
+#### `lean/GoldbachChowla/VerifiedHarvest.lean` & `Reductions/` + `GoldbachChowlaUpstream/` (End-to-End Closure)
+
+| Theorem | Formalized Statement | Provenance / Status |
+| --- | --- | --- |
+| `chowla_reflected_exceptional_pairs` | Unconditional reflected exceptional-pair bound $\ll H / (\log H)^{1-\varepsilon}$ | Harvested (`ChowlaReflectedExceptionalPairs.lean`, pure Mathlib) |
+| `chowla_hadic_fiber_equidistribution` | Unconditional $H$-adic primitive-vector fiber equidistribution across all $\Lambda_\alpha$ | Harvested (`ChowlaHadicFiberEquidistribution.lean` + `FareyHyperbolaRectangles.lean`, pure Mathlib) |
+| `chowla_hadic_bad_state_removal` | Unconditional $H$-adic bad-state removal | Harvested (`ChowlaHadicBadStateRemoval.lean`, pure Mathlib) |
+| `chowla_hadic_moment_transfer` | Unconditional $H$-adic moment transfer | Harvested (`ChowlaHadicMomentTransfer.lean`, pure Mathlib) |
+| `chowla_relative_unlinked_operator_norm` | Unconditional enlarged unlinked Fourier operator norm | Harvested (`ChowlaRelativeUnlinkedOperatorNorm.lean`, pure Mathlib) |
+| `chowla_relative_moment_contraction` | Unconditional relative prime-lifetime moment contraction | Harvested (`ChowlaRelativeMomentContraction.lean`, pure Mathlib) |
+| **`chowla_minor_arc_determinant`** | **Complete unconditional closure of Stage-3 $H$-adic minor-arc determinant bound** | Assembled (`Stage3MinorSplit.lean` + 3 unconditional leaves, zero GRH) |
+| `chowla_major_arc_rough_moebius_of_grh` | Macroscopic major-arc rough-Möbius bound on $Q \mid qH$ under explicit `DirichletGRH` | Harvested (`ChowlaMajorArcRoughMoebius.lean` + `MoebiusShiftedPrimesLargeShift.lean`) |
+| `chowla_reflected_type_i_of_grh` | Reflected Type I cancellation under explicit `DirichletGRH` | Harvested (`ChowlaReflectedTypeICancellation.lean`) |
+| `chowla_major_arc_bilinear_of_grh` | Fiber-locked major-arc bilinear bound under explicit `DirichletGRH` | Harvested (`ChowlaMajorArcBilinearForm.lean`) |
+| `chowla_reflected_type_ii_of_grh` | Full reflected Type II bilinear bound under explicit `DirichletGRH` | Assembled (`Stage2TypicalSplit.lean`) |
+| `chowla_typical_moebius_of_grh` / `chowla_typical_liouville_of_grh` | Full typical reflected cancellation for $\mu$ and $\lambda$ under explicit `DirichletGRH` | Assembled (`Stage2TypicalSplit.lean`) |
+| **`binary_chowla_moebius_of_grh`** | **Full end-to-end single-point binary Goldbach–Chowla bound $\lvert C_\mu(H)\rvert \ll_\varepsilon H / (\log H)^{1-\varepsilon}$ under explicit `DirichletGRH`** | **Complete end-to-end Lean 4 proof** (`Stage1` + `Stage2` + `Stage3` + all leaves, 0 `sorry`) |
+| **`binary_chowla_liouville_of_grh`** | **Full end-to-end single-point binary Goldbach–Chowla bound $\lvert C_\lambda(H)\rvert \ll_\varepsilon H / (\log H)^{1-\varepsilon}$ under explicit `DirichletGRH`** | **Complete end-to-end Lean 4 proof** (`Stage1` + `Stage2` + `Stage3` + all leaves, 0 `sorry`) |
+| `moebius_shifted_primes_large_shift_of_quasi_rh` | Quasi-RH Möbius cancellation on large-shift shifted primes $p + h$ | Harvested (`MoebiusShiftedPrimesLargeShift.lean`) |
+
+> **What remains manuscript-only (not yet formalized in Lean 4):** All 15 tasks of the GRH single-point binary Goldbach–Chowla blueprint (`C_μ(H)` and `C_λ(H)`, uniform over all even $H$ including primorials) are now **100% formally verified in Lean 4**. Only the GRH-free unconditional bounded-radical $H = 2^k$ closure (Theorem A), the Quasi-RH $\theta_0 < 1/2$ generalization of Theorem B, and the shifted-prime corollary (Theorem C) remain manuscript-only in `paper/main.tex`.
 
 ---
 
@@ -197,35 +221,12 @@ lake build
 
 ### Independent Axiom and `sorry` Audit (Lean 4)
 
-From inside `lean/`, run the following one-liner to verify that all 22 theorems compile with zero `sorry` and depend exclusively on the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+From inside `lean/`, run `lake env lean AxiomsAudit.lean` (or inspect all exported declarations via `#print axioms`) to verify that all structural theorems, harvested analytic pillars, and 3-stage reductions compile with zero `sorry` and depend exclusively on `[propext, Classical.choice, Quot.sound]`:
 
 ```bash
-lake env lean --stdin <<'EOF'
-import GoldbachChowla
-
-#print axioms GoldbachChowla.goldbach_cofactor_eq_det
-#print axioms GoldbachChowla.lambda_alpha_det_dvd
-#print axioms GoldbachChowla.reduced_basis_det
-#print axioms GoldbachChowla.reduced_basis_rel_det
-#print axioms GoldbachChowla.transported_completion_param
-#print axioms GoldbachChowla.linked_step_returning_prime_congruence
-#print axioms GoldbachChowla.linked_step_window_ratio
-#print axioms GoldbachChowla.active_prime_basis_invertible_mod_p
-#print axioms GoldbachChowla.fiber_bijection_mod_H
-#print axioms GoldbachChowla.coprime_unique_fiber
-#print axioms GoldbachChowla.option2_mod_H_parseval
-#print axioms GoldbachChowla.option2_mod_qH_cauchy_schwarz
-#print axioms GoldbachChowla.orthogonal_gcd_split
-#print axioms GoldbachChowla.exists_odd_sq_mod_two_pow
-#print axioms GoldbachChowla.real_char_two_pow_trivial_mod_eight
-#print axioms GoldbachChowla.siegel_zero_character_lock_identity
-#print axioms GoldbachChowla.siegel_zero_perturbation_bound
-#print axioms GoldbachChowla.typical_exceptional_reflected_split
-#print axioms GoldbachChowla.ramare_exact_weight_identity
-#print axioms GoldbachChowla.rough_mobius_divisor_identity
-#print axioms GoldbachChowla.block_diagonal_cauchy_schwarz
-#print axioms GoldbachChowla.goldbach_chowla_conditional_assembly
-EOF
+cd lean
+lake build GoldbachChowla
+lake env lean AxiomsAudit.lean
 ```
 
 ---
@@ -246,11 +247,15 @@ EOF
     ├── lean-toolchain                       # leanprover/lean4:v4.36.0
     ├── lakefile.toml                        # Lake package & Mathlib pin
     ├── lake-manifest.json                   # Pinned dependency manifest
+    ├── AxiomsAudit.lean                     # Standalone #print axioms verification gate
     ├── GoldbachChowla.lean                  # Root re-export module
-    └── GoldbachChowla/
-        ├── HAdicLattice.lean                # 10 theorems: Λ_α, G̃_H, transport, fibers
-        ├── MajorArcAndSiegel.lean           # 7 theorems: Parseval, conductor-8, Siegel lock
-        └── LichtmanCore.lean                # 5 theorems: split, Ramaré, rough-μ, assembly
+    ├── GoldbachChowla/
+    │   ├── HAdicLattice.lean                # 10 theorems: Λ_α, G̃_H, transport, fibers
+    │   ├── MajorArcAndSiegel.lean           # 7 theorems: Parseval, conductor-8, Siegel lock
+    │   ├── LichtmanCore.lean                # 5 theorems: split, Ramaré, rough-μ, assembly
+    │   ├── VerifiedHarvest.lean             # Harvested pillars & end-to-end 5-leaf reduction
+    │   └── Reductions/                      # Zero-sorry 3-stage reductions (Stage1/2/3)
+    └── GoldbachChowlaUpstream/              # Harvested verified community analytic proofs
 ```
 
 ---
